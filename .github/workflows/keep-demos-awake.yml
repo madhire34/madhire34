@@ -1,0 +1,28 @@
+name: keep-demos-awake
+
+# Render's free tier sleeps a service after ~15 minutes without traffic.
+# Recruiters open these links cold, so a waking server reads as "broken demo".
+# This workflow sends a request every 5 minutes to keep the three demo backends warm.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping demo backends
+        run: |
+          for url in \
+            "https://resumerag-hackathon.onrender.com/api/health" \
+            "https://admindashboard-cedcos-task.onrender.com/api/health" \
+            "https://mhrd-dashboard.onrender.com/" ; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 50 "$url" || true)
+            echo "$url -> $code"
+          done

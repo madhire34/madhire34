@@ -1,12 +1,19 @@
 name: keep-demos-awake
 
-# Render's free tier sleeps a service after ~15 minutes without traffic.
-# Recruiters open these links cold, so a waking server reads as "broken demo".
-# This workflow sends a request every 5 minutes to keep the three demo backends warm.
+# Render's free tier sleeps a service after ~15 minutes without traffic, so a
+# recruiter opening these links cold sees a 30-second stall. This workflow sends
+# a request every 5 minutes to the two demos that open on an API call.
+#
+# Render gives 750 free instance-hours per month shared across all free services,
+# so 24/7 pings would exhaust the quota. Running 01:00-12:55 UTC (06:30-18:25 IST)
+# keeps ResumeRAG and ShopAdmin warm through the Indian and European working day:
+# 12 h x 30 days x 2 services = 720 h, inside the 750 h budget.
+#
+# The MHRD dashboard is left on demand: it wakes on its own in ~20 seconds.
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/5 1-12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,8 +28,7 @@ jobs:
         run: |
           for url in \
             "https://resumerag-hackathon.onrender.com/api/health" \
-            "https://admindashboard-cedcos-task.onrender.com/api/health" \
-            "https://mhrd-dashboard.onrender.com/" ; do
+            "https://admindashboard-cedcos-task.onrender.com/api/health" ; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 50 "$url" || true)
             echo "$url -> $code"
           done

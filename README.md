@@ -10,6 +10,8 @@ B.Tech Computer Science, Lovely Professional University (May 2026) · Ongole, In
 
 I build web products end to end — schema, API, UI, deployment — and I keep the demos alive. Seven of my apps are deployed right now; the links below are real deployments, not screenshots.
 
+I am also building **Wortschatz** in public: one hour and one commit a day, a public roadmap, and CI green on every push. The commit history is the point — it is what a portfolio looks like while it is still growing.
+
 I care about the parts of a project that survive review: auth that holds, seed data that seeds, empty states that read well, and a README someone can actually follow.
 
 ---
@@ -18,6 +20,7 @@ I care about the parts of a project that survive review: auth that holds, seed d
 
 | Project | What it does | Stack | Links |
 | --- | --- | --- | --- |
+| **Wortschatz** | German vocabulary trainer with a real SM-2 scheduler — 50 words, four grades, progress that survives a refresh. Built in public, one commit a day for 30 days. | Next.js · TypeScript · Tailwind · Vitest · GitHub Actions | [Code](https://github.com/madhire34/wortschatz) |
 | **WorkProof** | A work journal that records what you shipped and the skills it taught you — entries, skill map, streaks, badges, private proof files. | Next.js · TypeScript · Prisma · PostgreSQL · Supabase | [Live demo](https://work-proof-tracker.vercel.app/demo) · [Code](https://github.com/madhire34/work-proof-tracker) |
 | **ShopAdmin** | E-commerce control room: KPI cards, SVG revenue curve, category donut, conversion funnel, order table. Seed-data fallback keeps the demo alive. | React · Vite · Express · MongoDB · JWT | [Live](https://admindashboard-cedcos-task.vercel.app) · [Code](https://github.com/madhire34/admindashboard-cedcos-task) |
 | **ResumeRAG** | Upload PDF résumés, search candidates in plain English, match them to roles with RAG and GPT-4 embeddings. | React · TypeScript · Express · MongoDB · OpenAI | [Live](https://resume-rag-hackathon.vercel.app) · [Code](https://github.com/madhire34/ResumeRag-hackathon) |
